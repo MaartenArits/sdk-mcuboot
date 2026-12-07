@@ -144,7 +144,7 @@ static void nrf_cleanup_sqspi(void)
 
 void nrf_cleanup_peripheral(void)
 {
-#if defined(NRF_RTC0)
+#if defined(NRF_RTC0) && !defined(CONFIG_MCUBOOT_NRF_CLEANUP_KEEP_RTC0)
     nrf_cleanup_rtc(NRF_RTC0);
 #endif
 #if defined(NRF_RTC1)
