@@ -1627,6 +1627,14 @@ config NCS_MCUBOOT_MANUFACTURING_APP_KEY_IDENTIFIER
 	help
 	  Manufacturing application key identifier.
 
+config MCUBOOT_NRF_CLEANUP_KEEP_RTC0
+	bool "Leave RTC0 running in the nRF peripheral cleanup"
+	depends on MCUBOOT_NRF_CLEANUP_PERIPHERAL
+	help
+	  The peripheral cleanup before the jump stops every RTC. When an
+	  earlier stage starts RTC0 as a monotonic clock that must run through
+	  the boot, this leaves RTC0 alone; MCUboot itself never uses it.
+
 configdefault PSA_CRYPTO
 	  default y if SOC_NRF54H20 && BOOT_SIGNATURE_TYPE_ED25519
 
